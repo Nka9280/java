@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bank Cards</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard">Bank Cards - Admin</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">Admin: <span th:text="${username}">Admin</span></span>
+                <a class="nav-link" href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-12">
+                <h2>Admin Dashboard</h2>
+                
+                <!-- Statistics Section -->
+                <div class="row mb-4" th:if="${totalUsers != null}">
+                    <div class="col-md-4">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body text-center">
+                                <h3 th:text="${totalUsers}">0</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-success text-white">
+                            <div class="card-body text-center">
+                                <h3 th:text="${totalCards}">0</h3>
+                                <p>Total Cards</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-info text-white">
+                            <div class="card-body text-center">
+                                <h3 th:text="${activeCards}">0</h3>
+                                <p>Active Cards</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Manage Users</h5>
+                                <p class="card-text">View and manage all users</p>
+                                <a href="/admin/users" class="btn btn-primary">Manage Users</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">All Cards</h5>
+                                <p class="card-text">View and manage all cards</p>
+                                <a href="/admin/cards" class="btn btn-success">Manage Cards</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Statistics</h5>
+                                <p class="card-text">View system statistics</p>
+                                <a href="/admin/stats" class="btn btn-info">View Stats</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Users List -->
+                <div class="row mt-4" th:if="${users != null}">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5>All Users</h5>
+                                <a href="/admin/users/new" class="btn btn-success btn-sm">Create User</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Username</th>
+                                                <th>Role</th>
+                                                <th>Enabled</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="user : ${users}">
+                                                <td th:text="${user.id}">1</td>
+                                                <td th:text="${user.username}">admin</td>
+                                                <td>
+                                                    <span class="badge" th:classappend="${user.role == 'ADMIN'} ? 'bg-danger' : 'bg-primary'" 
+                                                          th:text="${user.role}">ADMIN</span>
+                                                </td>
+                                                <td>
+                                                    <span class="badge" th:classappend="${user.enabled} ? 'bg-success' : 'bg-secondary'" 
+                                                          th:text="${user.enabled} ? 'Yes' : 'No'">Yes</span>
+                                                </td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm">
+                                                        <form th:action="@{/admin/users/{id}/toggle-status(id=${user.id})}" method="post" style="display: inline;">
+                                                            <button type="submit" class="btn btn-warning btn-sm" 
+                                                                    th:text="${user.enabled} ? 'Disable' : 'Enable'">Toggle</button>
+                                                        </form>
+                                                        <form th:action="@{/admin/users/{id}/delete(id=${user.id})}" method="post" style="display: inline;"
+                                                              onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cards List -->
+                <div class="row mt-4" th:if="${cards != null}">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5>All Cards</h5>
+                                <a href="/admin/cards/new" class="btn btn-success btn-sm">Create Card</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Card Number</th>
+                                                <th>Owner</th>
+                                                <th>Balance</th>
+                                                <th>Status</th>
+                                                <th>Expires</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="card : ${cards}">
+                                                <td th:text="${card.id}">1</td>
+                                                <td th:text="${card.maskedNumber}">**** **** **** 1234</td>
+                                                <td th:text="${card.ownerName}">John Doe</td>
+                                                <td th:text="'$' + ${card.balance}">$1000.00</td>
+                                                <td>
+                                                    <span class="badge" th:classappend="${card.status == 'ACTIVE'} ? 'bg-success' : 'bg-danger'" 
+                                                          th:text="${card.status}">ACTIVE</span>
+                                                </td>
+                                                <td th:text="${card.expiration}">2027-12</td>
+                                                <td>
+                                                    <div class="btn-group btn-group-sm">
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-warning btn-sm dropdown-toggle" type="button" 
+                                                                    data-bs-toggle="dropdown">Status</button>
+                                                            <ul class="dropdown-menu">
+                                                                <li><a class="dropdown-item" th:href="@{/admin/cards/{id}/status(id=${card.id}, status='ACTIVE')}">Activate</a></li>
+                                                                <li><a class="dropdown-item" th:href="@{/admin/cards/{id}/status(id=${card.id}, status='BLOCKED')}">Block</a></li>
+                                                                <li><a class="dropdown-item" th:href="@{/admin/cards/{id}/status(id=${card.id}, status='EXPIRED')}">Expire</a></li>
+                                                            </ul>
+                                                        </div>
+                                                        <form th:action="@{/admin/cards/{id}/delete(id=${card.id})}" method="post" style="display: inline;"
+                                                              onsubmit="return confirm('Are you sure you want to delete this card?')">
+                                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
