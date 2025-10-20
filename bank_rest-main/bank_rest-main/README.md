@@ -153,13 +153,4 @@ src/main/java/com/example/bankcards/
 ├── security/        # Безопасность
 ├── service/         # Сервисы
 └── util/            # Утилиты
-```
 
-### Добавление новых функций
-1. Создайте Entity в `entity/`
-2. Добавьте Repository в `repository/`
-3. Создайте DTO в `dto/`
-4. Реализуйте Service в `service/`
-5. Добавьте Controller в `controller/`
-6. Создайте миграцию в `db/migration/`
-7. Напишите тесты в `test/`
