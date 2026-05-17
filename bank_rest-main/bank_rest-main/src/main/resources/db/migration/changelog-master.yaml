@@ -1,5 +1,0 @@
-databaseChangeLog:
-  - include:
-      file: db/migration/changelog-001-init.yaml
-
-
